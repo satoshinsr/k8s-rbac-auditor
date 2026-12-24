@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scan report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["result", "fail_on", "scanned", "summary", "findings", "accepted", "notes"],
+  "$defs": {
+    "severity": {"enum": ["critical", "high", "medium", "low"]},
+    "count": {"type": "integer", "minimum": 0},
+    "finding": {
+      "type": "object",
+      "required": ["severity", "rule", "object", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "severity": {"$ref": "#/$defs/severity"},
+        "rule": {"type": "string", "minLength": 1},
+        "object": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "properties": {
+    "result": {"enum": ["pass", "fail"]},
+    "fail_on": {"$ref": "#/$defs/severity"},
+    "scanned": {"$ref": "#/$defs/count"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["critical", "high", "medium", "low"],
+      "properties": {
+        "critical": {"$ref": "#/$defs/count"},
+        "high": {"$ref": "#/$defs/count"},
+        "medium": {"$ref": "#/$defs/count"},
+        "low": {"$ref": "#/$defs/count"}
+      }
+    },
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding", "not": {"required": ["reason"]}}},
+    "accepted": {"type": "array", "items": {"$ref": "#/$defs/finding", "required": ["reason"]}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

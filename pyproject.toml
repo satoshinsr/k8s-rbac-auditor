@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k8s-rbac-auditor"
+description = "Finds over-permissive RBAC and unnecessary service account tokens"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["PyYAML>=6"]
+dynamic = ["version"]
+
+[project.scripts]
+rbacaudit = "rbacaudit.cli:main"
+
+[tool.setuptools]
+packages = ["rbacaudit"]
+
+[tool.setuptools.dynamic]
+version = { attr = "rbacaudit.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

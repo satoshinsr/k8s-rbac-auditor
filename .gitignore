@@ -1,0 +1,25 @@
+# Credentials and cluster access. None of this belongs in Git.
+.env
+kubeconfig*
+*.kubeconfig
+*.key
+*.pem
+*.crt
+*secret*.yaml
+!*secret.example.yaml
+
+# Local reports from live runs
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Caches and build output
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/

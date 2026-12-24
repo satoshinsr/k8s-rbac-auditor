@@ -1,0 +1,115 @@
+{
+  "result": "fail",
+  "fail_on": "high",
+  "scanned": 40,
+  "summary": {
+    "critical": 2,
+    "high": 4,
+    "medium": 7,
+    "low": 2
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "rule": "BIND003",
+      "object": "rbac-demo/RoleBinding/default-everything",
+      "message": "grants rbac-demo-everything to rbac-demo/default, which every pod there uses unless told otherwise"
+    },
+    {
+      "severity": "critical",
+      "rule": "RBAC001",
+      "object": "ClusterRole/rbac-demo-everything",
+      "message": "every verb on every resource in every API group"
+    },
+    {
+      "severity": "high",
+      "rule": "RBAC002",
+      "object": "rbac-demo/Role/builder",
+      "message": "every verb on deployments"
+    },
+    {
+      "severity": "high",
+      "rule": "RBAC003",
+      "object": "rbac-demo/Role/builder",
+      "message": "can get/list Secrets"
+    },
+    {
+      "severity": "high",
+      "rule": "RBAC005",
+      "object": "rbac-demo/Role/builder",
+      "message": "can open a shell in pods through pods/exec"
+    },
+    {
+      "severity": "high",
+      "rule": "TOKEN002",
+      "object": "rbac-demo/Deployment/builder",
+      "message": "mounts a token for rbac-demo/builder, which has risky permissions (RBAC002, RBAC003, RBAC005, RBAC007)"
+    },
+    {
+      "severity": "medium",
+      "rule": "BIND004",
+      "object": "rbac-demo/RoleBinding/leftovers",
+      "message": "refers to Role deleted-role, which does not exist here. Whoever creates it decides what this grants"
+    },
+    {
+      "severity": "medium",
+      "rule": "BIND005",
+      "object": "rbac-demo/RoleBinding/leftovers",
+      "message": "grants deleted-role to service account rbac-demo/deleted-account, which does not exist here"
+    },
+    {
+      "severity": "medium",
+      "rule": "RBAC007",
+      "object": "lab-apps/Role/lab-deployer",
+      "message": "can create jobs, and so use any service account or Secret in the namespace"
+    },
+    {
+      "severity": "medium",
+      "rule": "RBAC007",
+      "object": "lab-apps/Role/lab-deployer",
+      "message": "can create/patch/update deployments, and so use any service account or Secret in the namespace"
+    },
+    {
+      "severity": "medium",
+      "rule": "RBAC007",
+      "object": "local-path-storage/Role/local-path-provisioner-role",
+      "message": "can create/patch/update pods, and so use any service account or Secret in the namespace"
+    },
+    {
+      "severity": "medium",
+      "rule": "RBAC007",
+      "object": "rbac-demo/Role/builder",
+      "message": "can create/patch/update deployments, and so use any service account or Secret in the namespace"
+    },
+    {
+      "severity": "medium",
+      "rule": "TOKEN002",
+      "object": "local-path-storage/Deployment/local-path-provisioner",
+      "message": "mounts a token for local-path-storage/local-path-provisioner-service-account, which has risky permissions (RBAC007)"
+    },
+    {
+      "severity": "low",
+      "rule": "TOKEN001",
+      "object": "local-path-storage/ServiceAccount/local-path-provisioner-service-account",
+      "message": "does not turn off automatic token mounting"
+    },
+    {
+      "severity": "low",
+      "rule": "TOKEN001",
+      "object": "rbac-demo/ServiceAccount/builder",
+      "message": "does not turn off automatic token mounting"
+    }
+  ],
+  "accepted": [
+    {
+      "severity": "critical",
+      "rule": "BIND001",
+      "object": "ClusterRoleBinding/kubeadm:cluster-admins",
+      "message": "grants cluster-admin over the whole cluster",
+      "reason": "kubeadm's administrator group, used by the kubeconfig that kind writes"
+    }
+  ],
+  "notes": [
+    "208 system objects were not audited; add --include-system to see them"
+  ]
+}

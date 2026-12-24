@@ -1,0 +1,50 @@
+# A service account that can run the audit and nothing else. It can't read Secrets or change anything.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rbac-audit
+  labels:
+    app.kubernetes.io/part-of: k8s-rbac-auditor
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: auditor
+  namespace: rbac-audit
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: rbac-audit-reader
+  labels:
+    app.kubernetes.io/part-of: k8s-rbac-auditor
+rules:
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [roles, clusterroles, rolebindings, clusterrolebindings]
+    verbs: [list]
+  - apiGroups: [""]
+    resources: [serviceaccounts, pods]
+    verbs: [list]
+  - apiGroups: [apps]
+    resources: [deployments, statefulsets, daemonsets, replicasets]
+    verbs: [list]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: rbac-audit-reader
+  labels:
+    app.kubernetes.io/part-of: k8s-rbac-auditor
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: rbac-audit-reader
+subjects:
+  - kind: ServiceAccount
+    name: auditor
+    namespace: rbac-audit

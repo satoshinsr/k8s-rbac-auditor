@@ -1,0 +1,5 @@
+# Findings that come with a new kind cluster. Each one was looked at before it went on this list.
+accept:
+  - rule: BIND001
+    object: ClusterRoleBinding/kubeadm:cluster-admins
+    reason: kubeadm's administrator group, used by the kubeconfig that kind writes
